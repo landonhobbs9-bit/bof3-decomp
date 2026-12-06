@@ -152,7 +152,7 @@ ASSERT_SIZE(BattleStatDisplayTemplate, 0x18);
  * are the g_Self stores in Battle_CommandGridIconStart (retail asm byte/half/word
  * widths, matching its exact twin func_800ADA4C). +0x120/+0x124/+0x128 alias
  * D_80145FB0 (u8), D_80145FB4[i].flags (u32) and D_80145FB8[i].flags
- * (u32); 0x9F..0xA3 is the element-slot byte run Battle_GetFireResistance reads. */
+ * (u32); 0x9F..0xA3 is the element-slot byte run Battle_SumElementDamage reads. */
 typedef struct BattlePlayerDamageStatus {
     volatile u32 flags;
     volatile u32 flags_04;
@@ -342,10 +342,14 @@ extern u8              g_BattleAbilityEffectIds[];
 extern s8              D_800B4924[];
 extern u16             D_800B492C[16];
 /* Overlay data and routines the sources use; names are the retail addresses. */
-extern s16             D_800B494C[8];
-extern s16             D_800B495C[8];
-extern s16             D_800B496C[8];
-extern s16             D_800B497C[8];
+/* D_800B494C */
+extern s16             g_BattleElementHitRates[8];
+/* D_800B495C */
+extern s16             g_BattleElementDamageRates[8];
+/* D_800B496C */
+extern s16             g_BattleHolyHitRates[8];
+/* D_800B497C */
+extern s16             g_BattleHealRates[8];
 extern s16             g_BattleDamageVariance[8];
 extern u16*            g_BattleDragonArchives[26][2];
 extern u16             g_BattleDragonArchiveRowsA[6][20];

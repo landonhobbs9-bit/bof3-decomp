@@ -221,8 +221,9 @@ Battle_LeechPowerDrain = { addr = 0x800A2560, type = "func", source = "selects t
 Battle_CastDemonbane = { addr = 0x800A2598, type = "func", source = "g_BattleItemEffects slot 127, selected by A:DEMONBANE" }
 Battle_CastParalyzer = { addr = 0x800A2668, type = "func", source = "g_BattleItemEffects slot 128, selected by A:PARALYZER" }
 Battle_RollActionDamage = { addr = 0x800A2880, type = "func", source = "the body returns g_Battle.action_id" }
-Battle_GetFireResistance = { addr = 0x800A2AE0, type = "func", source = "the body returns g_Game.members[battler_index].chr.stats.resistances[0]" }
+Battle_SumElementDamage = { addr = 0x800A2AE0, type = "func", source = "Adds up the damage percents of the battler's fire, frost, electric, earth and wind resistances for the elements of the mask." }
 Battle_GetElementResistance = { addr = 0x800A2D70, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_GetElementDamage = { addr = 0x800A2EF0, type = "func", source = "Gives the damage percent of the battler's psionic, status or death resistance for the element mask." }
 Battle_GetRuleResistance = { addr = 0x800A3060, type = "func", source = "reads the holy resistance table value for the rule mask" }
 Battle_CalcHeal = { addr = 0x800A30E8, type = "func", source = "Computes the heal an action gives: the ability's power row scaled by the rate byte and the target's holy resistance, returned as a negative hp change." }
 Battle_AddStatus = { addr = 0x800A31E0, type = "func", source = "Adds the status bits of the mask to one battler (players below 3, enemies from 3): each bit goes into g_Battle.pending_status unless the battler already has it or a blocking status, then the merged word is stored back and published." }
@@ -469,6 +470,10 @@ g_BattleArmorEffectIds = { addr = 0x800B469C, source = "The battle effect id of 
 g_BattleAccessoryEffectIds = { addr = 0x800B46E4, source = "The battle effect id of each worn accessory: D_800B470C[3] reads the row the accessory id selects; every row is zero, so no accessory has a battle effect." }
 D_800B470C = { addr = 0x800B470C, size = 0x10, source = "The four byte tables that select a handler in D_800B471C." }
 g_BattleItemEffects = { addr = 0x800B471C, source = "The battle item effects, one handler per effect id: the four g_BattleItemEffectIds tables name the row that selects each handler." }
+g_BattleElementHitRates = { addr = 0x800B494C, source = "Hit percent of a psionic, status or death attack by the target's resistance level; -1 is a sure hit." }
+g_BattleElementDamageRates = { addr = 0x800B495C, source = "Damage percent of a psionic, status or death attack by the target's resistance level." }
+g_BattleHolyHitRates = { addr = 0x800B496C, source = "Hit percent of a holy roll such as Kyrie by the target's holy resistance level; -1 is a sure hit." }
+g_BattleHealRates = { addr = 0x800B497C, source = "Percent of a heal by the target's holy resistance level; a negative entry turns the heal into damage." }
 g_BattleDamageVariance = { addr = 0x800B498C, size = 0x10, source = "Percent the HP damage is scaled by, picked by RANDOM_MASK(7); Battle_RollHPDamage." }
 g_BattleDragonArchives = { addr = 0x800B499C, size = 0xD0, source = "Per dragon form: two rows of EMI archive ids by character, picked by the effect's facing." }
 g_BattleDragonArchiveRowsA = { addr = 0x800B4A6C, size = 0xF0, source = "Six rows of 20 archive ids by character that g_BattleDragonArchives points to." }

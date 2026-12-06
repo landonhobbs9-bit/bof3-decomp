@@ -187,6 +187,20 @@ typedef struct BattleTargetSelection {
 
 ASSERT_SIZE(BattleTargetSelection, 0x10);
 
+/* What a triggered event packet changes in the enemy (BattleEventPacket.effect_type). Battle_ApplyEnemyEvent
+ * applies it, then always copies the packet's choice_ai and eight skills into the enemy, rescales its stats and
+ * queues the packet's panel. */
+typedef enum BattleEventEffect {
+    BATTLE_EVENT_EFFECT_AI_ONLY     = 0, /* nothing more than choice_ai and the skills */
+    BATTLE_EVENT_EFFECT_ACTIONS     = 1, /* event_flags (EnemyEventFlags) = selector */
+    BATTLE_EVENT_EFFECT_STATUS      = 2, /* Battle_CureStatus with every bit, then the selector's status bits added */
+    BATTLE_EVENT_EFFECT_STATS       = 3, /* each selected stat scaled by value (Battle_ScaleEnemyStat) */
+    BATTLE_EVENT_EFFECT_RESISTANCES = 4, /* each selected resistance set to value (Battle_SetEnemyResistance) */
+    BATTLE_EVENT_EFFECT_ITEM_RATES  = 5, /* selector 0x2: drops[0] (the row Steal takes), 0x1: drops[1]; rate = value */
+    BATTLE_EVENT_EFFECT_REWARDS     = 6, /* selector 0x2: exp, 0x1: zenny; scaled by value / 10, capped at 0xFFFF */
+    BATTLE_EVENT_EFFECT_BATTLE_FLAG = 7, /* g_Battle.unk_F4[3] = selector; event type 39 tests it for 1 */
+} BattleEventEffect;
+
 /* One battle event packet (0x10 bytes) of the event table at 0x800E407C: the
  * table holds four packets per enemy type record, at the type record's +0x34.
  *
@@ -196,7 +210,7 @@ ASSERT_SIZE(BattleTargetSelection, 0x10);
  * and its +0x08..+0x0F with `lbu` (Battle_ApplyEnemyEvent). */
 typedef struct BattleEventPacket {
     u8  type;        /* +0x00 the type Battle_TriggerEnemyEvents switches on to pick the trigger test */
-    u8  effect_type; /* +0x01 the type Battle_ApplyEnemyEvent switches on to pick the record update */
+    u8  effect_type; /* +0x01 the BattleEventEffect Battle_ApplyEnemyEvent switches on */
     u8  selector;    /* +0x02 the bits that select the cells the packet updates */
     u8  value;       /* +0x03 the value the selected cells take */
     u8  choice_ai;   /* +0x04 the byte copied to the work record's +0x7E */

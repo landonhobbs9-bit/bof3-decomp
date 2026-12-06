@@ -244,7 +244,7 @@ typedef enum BattleEventTrigger {
     BATTLE_EVENT_OUTLEVELED           = 21, /* the first party member is 6 or more levels above the enemy */
     BATTLE_EVENT_BLINDED              = 22,
     BATTLE_EVENT_POISONED             = 23,
-    BATTLE_EVENT_NO_DROP              = 24,
+    BATTLE_EVENT_NOTHING_TO_STEAL     = 24, /* drops[0], the row Steal takes, has no chance left */
     BATTLE_EVENT_EVEN_ROUND           = 25,
     BATTLE_EVENT_ODD_ROUND            = 26,
     BATTLE_EVENT_THIRD_ROUND          = 27, /* round % 3 == 0 */

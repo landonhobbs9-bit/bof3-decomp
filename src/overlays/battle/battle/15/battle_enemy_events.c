@@ -70,7 +70,7 @@ MATCH void Battle_TriggerEnemyEvents(void) {
             case BATTLE_EVENT_POISONED:
                 BATTLE_TRIGGER_ENEMY_EVENT_ONCE((g_BattleCurrentEnemy->status & STATUS_POISONED) != 0);
                 break;
-            case BATTLE_EVENT_NO_DROP:
+            case BATTLE_EVENT_NOTHING_TO_STEAL:
                 BATTLE_TRIGGER_ENEMY_EVENT_ONCE(g_BattleCurrentEnemy->drops[0].rate == 0);
                 break;
             case BATTLE_EVENT_REPEAT_HIT_FIRE:

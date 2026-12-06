@@ -112,9 +112,9 @@ MATCH void BMagic_AccessionSoloShow(void) {
     PartyMember* saved;
 
     if (EMI_IsReady()) {
-        if (g_Battle.flags & BATTLE_STATE_OVER) {
-            if (g_Battle.last_battler == g_Battle.active_battler) {
-                g_Battle.flags &= ~BATTLE_STATE_OVER;
+        if (g_Battle.flags & BATTLE_STATE_INFLUENCE) {
+            if (g_Battle.influence_battler == g_Battle.active_battler) {
+                g_Battle.flags &= ~BATTLE_STATE_INFLUENCE;
             }
         }
         saved  = SELF(PartyMember);
@@ -230,7 +230,7 @@ MATCH void BMagic_AccessionMerge(void) {
     }
     D_80148332[1].x_02    = 0x70;
     D_80148332[1].battler = g_Battle.party_count;
-    g_Battle.flags &= ~BATTLE_STATE_OVER;
+    g_Battle.flags &= ~BATTLE_STATE_INFLUENCE;
     task = SELF(PartyMember);
     SELF_SET(&g_Game.members[g_Battle.active_battler]);
     func_801DE190(SELF(PartyMember)->slot);

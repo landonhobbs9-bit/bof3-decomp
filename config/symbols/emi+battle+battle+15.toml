@@ -96,6 +96,7 @@ Battle_EndEscape = { addr = 0x8009BA7C, type = "func", source = "Ends the escape
 Battle_CalcEscapeChance = { addr = 0x8009BACC, type = "func", source = "Escape chance from the agility difference, raised on the second attempt and by a status bonus, clamped to 0x40." }
 Battle_TriggerEnemyEvents = { addr = 0x8009BBE8, type = "func", source = "Walks the four event packets of the current enemy and triggers each one whose condition holds, once per battle unless it is a repeating trigger." }
 Battle_RunEnemyEvents = { addr = 0x8009BFC4, type = "func", source = "Runs the enemy event packets of the eight enemy slots, firing or clearing each by its condition." }
+Battle_OtherEventsTriggered = { addr = 0x8009C794, type = "func", source = "Tells whether every other event packet of the enemy is in use and has triggered." }
 Battle_EnemyEventTriggered = { addr = 0x8009C868, type = "func", source = "Tells whether the event packet at an index has already been triggered for the enemy." }
 Battle_SetEnemyEventTriggered = { addr = 0x8009C87C, type = "func", source = "Sets or clears the triggered bit of an event packet index for the enemy." }
 Battle_ActionHasElement = { addr = 0x8009C8AC, type = "func", source = "Tells whether the running ability or the attacker's weapon carries any element of the mask and the current enemy took a nonzero hp change." }

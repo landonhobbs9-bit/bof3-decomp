@@ -311,6 +311,7 @@ Battle_UpdateAfterimage = { addr = 0x800A8D80, type = "func", source = "type 18 
 Battle_AfterimageStart = { addr = 0x800A8DE8, type = "func", source = "sets semi-transparent and darkens the tint by the param" }
 Effect_ShakeScreen = { addr = 0x800A8EB8, type = "func", source = "Sets the three screen shake offsets (bytes 0x5D to 0x5F) to -16 times the effect ticker (byte 0x0B) and counts the effect timer (byte 0x09) down, clearing the effect at the wrap past zero in the shared battle effects." }
 Battle_RollDeathTouch = { addr = 0x800A8F58, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_CheckInfluenceTarget = { addr = 0x800A9304, type = "func", source = "Points the target selector at the Influence target and returns false when Influence draws the battler's action (any party member, or an enemy that is confused, charging or below 2 intelligence); returns true when the battler picks its own target." }
 Battle_PickRandomLivingSlot = { addr = 0x800A94A8, type = "func", source = "picks a random unblocked party slot" }
 Battle_PickRandomEnemySlot = { addr = 0x800A955C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_ApplyDamageFlags = { addr = 0x800A9610, type = "func", source = "Applies the damage flags to the selected battlers." }

@@ -918,7 +918,7 @@ typedef enum BattleStateFlags {
     BATTLE_STATE_AP_PAID          = 1 << 11,
     BATTLE_STATE_REPRISAL_DONE    = 1 << 12,
     BATTLE_STATE_DAMAGE_APPLIED   = 1 << 13,
-    BATTLE_STATE_OVER             = 1 << 14,
+    BATTLE_STATE_INFLUENCE        = 1 << 14,
     BATTLE_STATE_RELOAD_PARTY     = 1 << 15,
 } BattleStateFlags;
 
@@ -1025,8 +1025,8 @@ typedef struct BattleState {
     /* 0xE7 */ u8                gene_count;
     /* 0xE8 */ u8                ap_cost;
     /* 0xE9 */ u8                dragon_form;
-    /* 0xEA */ u8                last_battler;
-    /* 0xEB */ u8                last_target;
+    /* 0xEA */ u8                influence_battler;
+    /* 0xEB */ u8                influence_target;
     /* 0xEC */ u8                unk_EC;
     /* 0xED */ u8                last_action;
     /* 0xEE */ u8                action_lock;

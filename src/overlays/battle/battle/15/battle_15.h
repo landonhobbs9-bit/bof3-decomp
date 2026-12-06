@@ -749,7 +749,8 @@ void        Battle_CureAilments(void);
 void        Battle_ReviveOneHP(void);
 /* func_8009E184 */
 void        Battle_CastChlorine(void);
-void        func_8009E1E0(void);
+/* func_8009E1E0 */
+void        Battle_ChangePower(void);
 /* func_8009E200 */
 void        Battle_Heal20AP(void);
 /* func_8009E224 */
@@ -758,8 +759,10 @@ void        Battle_Heal100AP(void);
 void        Battle_DrainHP(void);
 /* func_8009E500 */
 extern void Battle_DrainAP(void);
-void        func_8009E7C4(void);
-void        func_8009E7E4(void);
+/* func_8009E7C4 */
+void        Battle_ChangeDefense(void);
+/* func_8009E7E4 */
+void        Battle_ChangeAgility(void);
 /* func_8009E804 */
 void        Battle_InflictSleep(void);
 /* func_8009E824 */
@@ -781,7 +784,8 @@ void        func_8009EC48(void);
 void        Battle_CastCharge(void);
 /* func_8009EECC */
 void        Battle_CastChill(void);
-void        func_8009EF08(void);
+/* func_8009EF08 */
+void        Battle_ChangeIntelligence(void);
 void        func_8009EF28(void);
 /* func_8009EFB8 */
 void        Battle_DealActionElementDamage(void);

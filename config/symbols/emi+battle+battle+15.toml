@@ -123,10 +123,13 @@ Battle_CurePetrification = { addr = 0x8009E01C, type = "func", source = "THE MOC
 Battle_CureAilments = { addr = 0x8009E04C, type = "func", source = "Cures the ailment status mask on the action target and marks the damage applied." }
 Battle_ReviveOneHP = { addr = 0x8009E07C, type = "func", source = "Revives a KO action target with 1 HP and counts it among the living." }
 Battle_CastChlorine = { addr = 0x8009E184, type = "func", source = "g_BattleItemEffects slot 18, selected by A:CHLORINE" }
+Battle_ChangePower = { addr = 0x8009E1E0, type = "func", source = "Battle effect 0x13 (g_BattleItemEffects): Battle_ApplyStatChange(0), so the target's power multiplier changes by the action's ability power unless the roll fails." }
 Battle_Heal20AP = { addr = 0x8009E200, type = "func", source = "Sets the action target's ap change to -0x14." }
 Battle_Heal100AP = { addr = 0x8009E224, type = "func", source = "Sets the action target's ap change to -0x64." }
 Battle_DrainHP = { addr = 0x8009E248, type = "func", source = "Takes a fifth of the target's HP and gives it to the active battler." }
 Battle_DrainAP = { addr = 0x8009E500, type = "func", source = "Takes a fifth of the target's AP and gives it to the active battler." }
+Battle_ChangeDefense = { addr = 0x8009E7C4, type = "func", source = "Battle effect 0x18 (g_BattleItemEffects): Battle_ApplyStatChange(1), so the target's defense multiplier changes by the action's ability power unless the roll fails." }
+Battle_ChangeAgility = { addr = 0x8009E7E4, type = "func", source = "Battle effect 0x19 (g_BattleItemEffects): Battle_ApplyStatChange(2), so the target's agility multiplier changes by the action's ability power unless the roll fails." }
 Battle_InflictSleep = { addr = 0x8009E804, type = "func", source = "Adds STATUS_SLEEPING to the battle action target through Battle_InflictStatus." }
 Battle_InflictConfusion = { addr = 0x8009E824, type = "func", source = "Adds STATUS_CONFUSED to the battle action target through Battle_InflictStatus." }
 Battle_ReviveQuarterHP = { addr = 0x8009E844, type = "func", source = "Revives a KO party target on a random roll with a quarter of its max HP." }
@@ -137,6 +140,7 @@ Battle_CastSnap = { addr = 0x8009EACC, type = "func", source = "g_BattleItemEffe
 Battle_CastAirRaid = { addr = 0x8009EB28, type = "func", source = "g_BattleItemEffects slot 33, selected by A:AIR_RAID" }
 Battle_CastCharge = { addr = 0x8009EDB4, type = "func", source = "g_BattleItemEffects slot 35, selected by A:CHARGE" }
 Battle_CastChill = { addr = 0x8009EECC, type = "func", source = "g_BattleItemEffects slot 36, selected by A:CHILL" }
+Battle_ChangeIntelligence = { addr = 0x8009EF08, type = "func", source = "Battle effect 0x25 (g_BattleItemEffects): Battle_ApplyStatChange(3), so the target's intelligence multiplier changes by the action's ability power unless the roll fails." }
 Battle_DealActionElementDamage = { addr = 0x8009EFB8, type = "func", source = "target hp_change is the damage for the element mask of the action" }
 Battle_CastMindSword = { addr = 0x8009F010, type = "func", source = "g_BattleItemEffects slot 40, selected by A:MIND_SWORD" }
 Battle_CastFlyingKick = { addr = 0x8009F0A4, type = "func", source = "g_BattleItemEffects slot 41, selected by A:FLYING_KICK" }

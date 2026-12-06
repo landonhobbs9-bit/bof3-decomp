@@ -430,7 +430,8 @@ extern u8 g_BattleBossModule[];
 /* D_800B65F8 */
 extern BattleSelection       g_BattleSelections[];
 extern BattleSelectionAction D_800B65FC[];
-extern u8                    D_800B6BF0[4];
+/* D_800B6BF0 */
+extern u8                    g_BattleStatChangeStats[4];
 /* D_800B6BF4 */
 extern Callback              g_BattleEffectActorModeHandlers[4];
 /* D_800B6C04 */
@@ -962,12 +963,12 @@ s32         Battle_CalcHeal(u8 unused, u8 battler_index);
 void        Battle_AddStatus(u8 battler_index, u16 status_mask);
 /* func_800A36F0 */
 u16         Battle_CureStatus(u8 battler_index, u16 status_mask);
-extern void Battle_AddStatClamped(s16 delta, u8 battler_index);
+extern void Battle_AddStatClamped(s16 delta, u8 stat_index);
 u8          Battle_PickAbility(u8 battler_index, u8 selection_type);
 u8          Battle_RollKyrieHit(u8 battler_index, u8 selection_type);
 void        Battle_MarkDamageApplied(void);
 /* func_800A403C */
-u8          Battle_ApplyStatChange(u8 battler_index);
+u8          Battle_ApplyStatChange(u8 stat_index);
 /* func_800A41D8 */
 u8          Battle_InflictStatus(s32 status_mask);
 /* func_800A4238 */
@@ -1351,10 +1352,10 @@ static inline void Battle_SeedQueuedSlotPanel(u8 unk14, u8 unk08) {
     g_UIPanelCurrent->state         = (u8)(g_UIPanelCurrent->state + 1);
 }
 
-u8 Battle_AddAbilityStat(u8 battler_index);
+u8 Battle_AddAbilityStat(u8 stat_index);
 
 /* func_800AED5C */
-u8 Battle_CanTarget(s32 selector, u32 battler_index);
+u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
 
 void Battle_MoveRangeToward(BattleRange* target, s32 step);
 

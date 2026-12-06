@@ -214,8 +214,11 @@ ASSERT_OFFSET(BattleEventPacket, panel_id, 0x06);
 ASSERT_OFFSET(BattleEventPacket, unk_08, 0x08);
 ASSERT_SIZE(BattleEventPacket, 0x10);
 
-/* What makes an event packet trigger (BattleEventPacket.type). The once-only types trigger at most once per
- * battle; the REPEAT types trigger at every hit. */
+/* What makes an event packet trigger (BattleEventPacket.type). Battle_TriggerEnemyEvents tests the hit
+ * types after a hit: the once-only ones trigger at most once per battle and the REPEAT ones at every hit.
+ * Battle_RunEnemyEvents tests the state types (11 to 39) for every enemy slot: a packet triggers when its
+ * condition turns true and is re-armed when it turns false. Neither tests BATTLE_EVENT_NONE, the type of an
+ * unused packet. */
 typedef enum BattleEventTrigger {
     BATTLE_EVENT_HIT_FIRE             = 0,
     BATTLE_EVENT_HIT_FROST            = 1,
@@ -228,14 +231,35 @@ typedef enum BattleEventTrigger {
     BATTLE_EVENT_HIT_STATUS           = 8,
     BATTLE_EVENT_HIT_BY_ABILITY       = 9,
     BATTLE_EVENT_HIT_BY_ATTACK        = 10,
+    BATTLE_EVENT_HP_QUARTER           = 11, /* hp <= max_hp / 4 */
+    BATTLE_EVENT_HP_HALF              = 12, /* hp <= max_hp / 2 */
+    BATTLE_EVENT_AP_FIFTH             = 13, /* ap <= max_ap / 5 */
+    BATTLE_EVENT_ENEMY_LOW_HP         = 14, /* a living enemy, itself included, has STATUS_LOW_HP */
+    BATTLE_EVENT_ENEMY_DOWN           = 15, /* fewer enemies alive than at the start */
+    BATTLE_EVENT_LAST_ENEMY           = 16, /* one enemy alive */
+    BATTLE_EVENT_HP_OVER_HALF         = 17, /* hp > max_hp / 2 */
+    BATTLE_EVENT_AP_OVER_HALF         = 18, /* ap > max_ap / 2 */
+    BATTLE_EVENT_ROUND_2              = 19,
+    BATTLE_EVENT_ROUND_10             = 20,
+    BATTLE_EVENT_OUTLEVELED           = 21, /* the first party member is 6 or more levels above the enemy */
     BATTLE_EVENT_BLINDED              = 22,
     BATTLE_EVENT_POISONED             = 23,
     BATTLE_EVENT_NO_DROP              = 24,
+    BATTLE_EVENT_EVEN_ROUND           = 25,
+    BATTLE_EVENT_ODD_ROUND            = 26,
+    BATTLE_EVENT_THIRD_ROUND          = 27, /* round % 3 == 0 */
+    BATTLE_EVENT_NOT_THIRD_ROUND      = 28, /* round % 3 != 0 */
+    BATTLE_EVENT_ONE_MEMBER_LEFT      = 29, /* one party member alive */
+    BATTLE_EVENT_NOT_ONE_MEMBER_LEFT  = 30,
+    BATTLE_EVENT_NO_ENEMY_DOWN        = 31, /* every enemy of the start alive */
+    BATTLE_EVENT_NOT_LAST_ENEMY       = 32,
     BATTLE_EVENT_REPEAT_HIT_FIRE      = 33,
     BATTLE_EVENT_REPEAT_HIT_FROST     = 34,
     BATTLE_EVENT_REPEAT_HIT_ELECTRIC  = 35,
     BATTLE_EVENT_REPEAT_HIT_BY_ATTACK = 36,
     BATTLE_EVENT_LETHAL_HIT           = 37,
+    BATTLE_EVENT_OTHERS_TRIGGERED     = 38, /* every other packet of the enemy in use and triggered */
+    BATTLE_EVENT_NONE                 = 99,
 } BattleEventTrigger;
 
 /* The enemy record of the encounter block from its event packets (+0x34) on: ENEMY_AI_COUNT packets, then the rest of
